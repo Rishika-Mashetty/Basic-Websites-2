@@ -1,0 +1,141 @@
+<%- include('partials/header.ejs'); -%>
+<div class="container">
+  <div>
+    <div class="box" id="heading">
+        <h1>
+          <%= listTitleToday %>
+        </h1>
+      </div>
+      <div class="box">
+        <% for(let item of listItems){%>
+          <%if(item.titletoday !==''){%>
+          <div class="item">
+            <form action="/delete" method="post">
+              <input type="checkbox" onchange="this.form.submit()" name="deleteItemId" value="<%= item.id %>">
+            </form>
+    
+            <p id="titletoday<%=item.id%>">
+              <%= item.titletoday %>
+            </p>
+
+            <form class="edit" action="/edittoday" method="post">
+              <input type="hidden" name="updatedItemId" value="<%= item.id %>">
+              <input id="inputtoday<%=item.id%>" type="text" name="updatedItemTitle" value="<%= item.titletoday %>" autocomplete="off"
+                autofocus="true" hidden="true" />
+              <button id="donetoday<%=item.id%>" class="edit" type="submit" hidden><img class="icon"
+                  src="/assets/icons/check-solid.svg" alt="tick image"></button>
+            </form>
+            <button id="edittoday<%=item.id%>" class="edit" onclick="handlertoday('<%=item.id%>')"><img class="icon"
+                src="/assets/icons/pencil-solid.svg" alt="pencil image"></button>
+          </div>
+          <% }} %>
+    
+            <form class="item" action="/addtoday" method="post">
+              <input type="text" name="newItem" placeholder="New Item" autocomplete="off" autofocus="true"  />
+              <button class="add" type="submit" name="list" value=<%=listTitleToday %> >+</button>
+            </form>
+      </div>
+    </div>
+    <div>
+
+      <div class="box" id="heading">
+        <h1>
+          <%= listTitleWeek %>
+        </h1>
+      </div>
+      <div class="box">
+        <% for(let item of listItems){%>
+          <%if(item.titleweek !==''){%>
+          <div class="item">
+            <form action="/delete" method="post">
+              <input type="checkbox" onchange="this.form.submit()" name="deleteItemId" value="<%= item.id %>">
+            </form>
+    
+            <p id="titleweek<%=item.id%>">
+              <%= item.titleweek %>
+            </p>
+    
+            <form class="edit" action="/editweek" method="post">
+              <input type="hidden" name="updatedItemId" value="<%= item.id %>">
+              <input id="inputweek<%=item.id%>" type="text" name="updatedItemTitle" value="<%= item.titleweek %>" autocomplete="off"
+                autofocus="true" hidden="true" />
+              <button id="doneweek<%=item.id%>" class="edit" type="submit" hidden><img class="icon"
+                  src="/assets/icons/check-solid.svg" alt="tick image"></button>
+            </form>
+            <button id="editweek<%=item.id%>" class="edit" onclick="handlerweek('<%=item.id%>')"><img class="icon"
+                src="/assets/icons/pencil-solid.svg" alt="pencil image"></button>
+          </div>
+          <% }} %>
+    
+            <form class="item" action="/addweek" method="post">
+              <input type="text" name="newItem" placeholder="New Item" autocomplete="off" autofocus="true" />
+              <button class="add" type="submit" name="list" value=<%=listTitleWeek %> >+</button>
+            </form>
+      </div>
+
+    </div>  
+    
+    <div>
+      <div class="box" id="heading">
+        <h1>
+          <%= listTitleMonth %>
+        </h1>
+      </div>
+      <div class="box">
+        <% for(let item of listItems){%>
+          <%if(item.titlemonth !==''){%>
+          <div class="item">
+            <form action="/delete" method="post">
+              <input type="checkbox" onchange="this.form.submit()" name="deleteItemId" value="<%= item.id %>">
+            </form>
+    
+            <p id="titlemonth<%=item.id%>">
+              <%= item.titlemonth %>
+            </p>
+    
+            <form class="edit" action="/editmonth" method="post">
+              <input type="hidden" name="updatedItemId" value="<%= item.id %>">
+              <input id="inputmonth<%=item.id%>" type="text" name="updatedItemTitle" value="<%= item.titlemonth %>" autocomplete="off"
+                autofocus="true" hidden="true" />
+              <button id="donemonth<%=item.id%>" class="edit" type="submit" hidden><img class="icon"
+                  src="/assets/icons/check-solid.svg" alt="tick image"></button>
+            </form>
+            <button id="editmonth<%=item.id%>" class="edit" onclick="handlermonth('<%=item.id%>')"><img class="icon"
+                src="/assets/icons/pencil-solid.svg" alt="pencil image"></button>
+          </div>
+          <% }} %>
+    
+            <form class="item" action="/addmonth" method="post">
+              <input type="text" name="newItem" placeholder="New Item" autocomplete="off" autofocus="true" />
+              <button class="add" type="submit" name="list" value=<%=listTitleMonth %> >+</button>
+            </form>
+      </div>
+    </div>
+      <script>
+        function handlertoday(id) {
+          document.getElementById("titletoday" + id).setAttribute("hidden", true)
+          document.getElementById("edittoday" + id).setAttribute("hidden", true)
+          document.getElementById("donetoday" + id).removeAttribute("hidden")
+          document.getElementById("inputtoday" + id).removeAttribute("hidden")
+        }
+
+        function handlerweek(id) {
+          document.getElementById("titleweek" + id).setAttribute("hidden", true)
+          document.getElementById("editweek" + id).setAttribute("hidden", true)
+          document.getElementById("doneweek" + id).removeAttribute("hidden")
+          document.getElementById("inputweek" + id).removeAttribute("hidden")
+        }
+
+        function handlermonth(id) {
+          document.getElementById("titlemonth" + id).setAttribute("hidden", true)
+          document.getElementById("editmonth" + id).setAttribute("hidden", true)
+          document.getElementById("donemonth" + id).removeAttribute("hidden")
+          document.getElementById("inputmonth" + id).removeAttribute("hidden")
+        }
+
+      </script>
+    
+    
+    </div>
+
+<%- include('partials/footer.ejs'); -%>
